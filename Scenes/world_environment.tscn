@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://doxof4fkpuxu2"]
+
+[ext_resource type="Script" uid="uid://dku7v5ouidj7f" path="res://scripts/benchmark_harness.gd" id="1_2edto"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8j60k"]
+sky_top_color = Color(0.21960784, 0.45882353, 0.84313726, 1)
+sky_horizon_color = Color(0.65882355, 0.8352941, 1, 1)
+ground_bottom_color = Color(0.9019608, 0.9490196, 1, 1)
+ground_horizon_color = Color(0.65882355, 0.8352941, 1, 1)
+ground_curve = 0.05
+
+[sub_resource type="Sky" id="Sky_xk6ql"]
+sky_material = SubResource("ProceduralSkyMaterial_8j60k")
+radiance_size = 1
+
+[sub_resource type="Environment" id="Environment_a02cp"]
+background_mode = 2
+sky = SubResource("Sky_xk6ql")
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.65882355, 0.8352941, 1, 1)
+fog_density = 1.0
+fog_sky_affect = 0.6
+
+[node name="WorldEnvironment" type="WorldEnvironment" unique_id=825926718]
+environment = SubResource("Environment_a02cp")
+
+[node name="BenchmarkHarness" type="Node" parent="." unique_id=1544096776 node_paths=PackedStringArray("controller", "camera", "overlay_label")]
+script = ExtResource("1_2edto")
+controller = NodePath("")
+camera = NodePath("")
+auto_benchmark = false
+overlay_label = NodePath("")
