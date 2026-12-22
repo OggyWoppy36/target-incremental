@@ -1,75 +1,36 @@
 [gd_scene format=3 uid="uid://criiepjxrtb66"]
 
+[ext_resource type="Script" uid="uid://b6wjsq061pt45" path="res://Scenes/world.gd" id="1_5a7ea"]
 [ext_resource type="PackedScene" uid="uid://djbgyltue5kn5" path="res://Scenes/player.tscn" id="1_a02cp"]
-[ext_resource type="Shader" uid="uid://c2ix84clw7yci" path="res://shaders/atmosphere_clouds.gdshader" id="2_ikia7"]
-[ext_resource type="ImageTexture3D" path="res://assets/noises/cloud_base_shape_3d.res" id="3_7yui6"]
-[ext_resource type="ImageTexture3D" path="res://assets/noises/cloud_detail_3d.res" id="4_c5t2i"]
-[ext_resource type="Texture2D" path="res://assets/noises/weather_map_2d.res" id="5_e0ngr"]
-[ext_resource type="Script" uid="uid://boo8s1y18qn15" path="res://scripts/atmosphere_cloud_controller.gd" id="6_kn0ld"]
+[ext_resource type="Shader" uid="uid://77io1dhngf7" path="res://addons/cloudy_sky_3d/scenes/cloud_sky.gdshader" id="2_5a7ea"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o06y3"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_yq1aw"]
-shader = ExtResource("2_ikia7")
-shader_parameter/sun_direction = Vector3(0.6087615, 0.7760167, -0.16494745)
-shader_parameter/sun_color = Color(1, 0.95, 0.88, 1)
-shader_parameter/sun_intensity = 14.5000002160674
-shader_parameter/sun_disk_size = 0.015
-shader_parameter/atmosphere_density = 1.0
-shader_parameter/rayleigh_strength = 1.0
-shader_parameter/mie_strength = 1.2
-shader_parameter/ozone_strength = 1.2
-shader_parameter/ground_color = Color(0.18, 0.22, 0.2, 1)
-shader_parameter/deep_water_color = Color(0.00935133, 0.06545926, 0.20572919, 1)
-shader_parameter/clouds_enabled = true
-shader_parameter/base_noise_tex = ExtResource("3_7yui6")
-shader_parameter/detail_noise_tex = ExtResource("4_c5t2i")
-shader_parameter/weather_tex = ExtResource("5_e0ngr")
-shader_parameter/cloud_coverage = 0.43
-shader_parameter/cloud_density_multiplier = 0.65
-shader_parameter/cloud_bottom_altitude = 1600.0
-shader_parameter/cloud_top_altitude = 4200.0
-shader_parameter/cloud_scale = 0.29
-shader_parameter/detail_scale = 3.5
-shader_parameter/detail_strength = 0.27
-shader_parameter/weather_scale = 0.045
-shader_parameter/cloud_curvature_radius_km = 150.0
-shader_parameter/satellite_cloud_amount = 0.45
-shader_parameter/zenith_sky_clearance = 0.55
-shader_parameter/wind_direction = Vector3(0.8660254, 0, 0.5)
-shader_parameter/wind_speed = 6.944444444444445
-shader_parameter/custom_time = 353.461
-shader_parameter/camera_world_position = Vector3(0, 50, 0)
-shader_parameter/forward_scattering_g = 0.78
-shader_parameter/backward_scattering_g = 0.32
-shader_parameter/silver_lining_spread = 0.95
-shader_parameter/silver_lining_intensity = 2.4
-shader_parameter/powder_effect_strength = 1.0
-shader_parameter/ambient_intensity = 0.85
-shader_parameter/cloud_base_color = Color(0.96, 0.97, 1, 1)
-shader_parameter/cloud_ambient_color = Color(0.65, 0.72, 0.85, 1)
-shader_parameter/max_steps = 34
-shader_parameter/max_light_steps = 3
-shader_parameter/empty_skip_multiplier = 1.15
-shader_parameter/max_distance_km = 36.0
-shader_parameter/detail_lod_distance_km = 12.0
-shader_parameter/tonemap_mode = 1
-shader_parameter/exposure = 1.0
-shader_parameter/white_point = 6.0
-shader_parameter/sun_corona_intensity = 0.05
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5a7ea"]
+shader = ExtResource("2_5a7ea")
+shader_parameter/top_color = Color(0.15, 0.4, 0.75, 1)
+shader_parameter/bottom_color = Color(0.55, 0.7, 0.85, 1)
+shader_parameter/cloud_color = Color(1, 1, 1, 1)
+shader_parameter/cloud_speed = 0.0800000038
+shader_parameter/cloud_coverage = 0.6000000285
+shader_parameter/cloud_scale = 2.5
+shader_parameter/cloud_brightness = 1.0
+shader_parameter/cloud_sharpness = 0.3
+shader_parameter/horizon_glow = 0.5
+shader_parameter/enable_stars = false
+shader_parameter/stars_intensity = 1.0
+shader_parameter/star_color = Color(1, 1, 1, 1)
+shader_parameter/twinkle_speed = 2.0
 
-[sub_resource type="Sky" id="Sky_env"]
-sky_material = SubResource("ShaderMaterial_yq1aw")
+[sub_resource type="Sky" id="Sky_go701"]
+sky_material = SubResource("ShaderMaterial_5a7ea")
 
-[sub_resource type="Environment" id="Environment_pyn1s"]
+[sub_resource type="Environment" id="Environment_go701"]
 background_mode = 2
-sky = SubResource("Sky_env")
-glow_enabled = true
-glow_intensity = 0.2
-glow_bloom = 0.02
-glow_hdr_threshold = 1.5
+sky = SubResource("Sky_go701")
 
 [node name="World" type="Node3D" unique_id=1423267493]
+script = ExtResource("1_5a7ea")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1622508967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
@@ -80,41 +41,17 @@ size = Vector3(12, 0.2, 12)
 material = SubResource("StandardMaterial3D_o06y3")
 
 [node name="Player" parent="." unique_id=1738522188 instance=ExtResource("1_a02cp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6587834, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1842655776]
-environment = SubResource("Environment_pyn1s")
+[node name="PlayerSpawn" type="Node3D" parent="." unique_id=211073730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=429163694]
-transform = Transform3D(-0.26152557, -0.74900883, 0.6087614, 0, 0.6307125, 0.77601683, -0.9651965, 0.20294829, -0.16494744, 0, 0, 0)
+transform = Transform3D(-0.61303395, -0.74645984, 0.25881898, 0, 0.32759556, 0.9448182, -0.79005647, 0.57920575, -0.2008272, 0, 0, 0)
 light_color = Color(1, 0.96, 0.9, 1)
 shadow_enabled = true
 
-[node name="AtmosphereCloudController" type="Node" parent="." unique_id=1687354195 node_paths=PackedStringArray("world_environment", "sun_light")]
-script = ExtResource("6_kn0ld")
-world_environment = NodePath("../WorldEnvironment")
-sun_light = NodePath("../DirectionalLight3D")
-weather_preset = 1
-time_of_day = 13.0
-sun_latitude = 12.0
-sun_intensity = 10.0
-cloud_coverage = 0.12
-cloud_density = 0.8
-detail_fluffiness = 0.25
-zenith_sky_clearance = 0.45
-silver_lining = 1.8
-sun_corona_intensity = 0.05
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1825175733]
 
-[node name="StatsLabel" type="Label" parent="CanvasLayer" unique_id=960327003]
-visible = false
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 650.0
-offset_bottom = 80.0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 16
-text = "Loading Atmosphere & Clouds..."
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=117235353]
+environment = SubResource("Environment_go701")

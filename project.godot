@@ -25,7 +25,15 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/cloudy_sky_3d/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
+
+[global_group]
+
+Targets=""
+Rings0=""
+Rings1=""
+Rings2=""
+Rings3=""
 
 [gui]
 

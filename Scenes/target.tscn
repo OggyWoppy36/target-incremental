@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://c3a7y0fup13rg"]
+
+[ext_resource type="Shader" uid="uid://0kj73o1q3e3n" path="res://Scenes/target.gdshader" id="1_vq1qf"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7f73g"]
+height = 0.2
+radius = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fnysw"]
+render_priority = 0
+shader = ExtResource("1_vq1qf")
+shader_parameter/base_color = Color(0.12, 0.14, 0.18, 1)
+shader_parameter/ring_color = Color(0, 0.85, 1, 1)
+shader_parameter/edge_color = Color(0.03, 0.015, 0.007, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_v0iea"]
+material = SubResource("ShaderMaterial_fnysw")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ls7vh"]
+height = 0.25
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vq1qf"]
+height = 0.25
+radius = 0.475
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2228f"]
+height = 0.25
+radius = 0.75
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ww0yb"]
+height = 0.25
+radius = 1.0
+
+[node name="Target" type="StaticBody3D" unique_id=1812926727]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+collision_layer = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=889309539]
+shape = SubResource("CylinderShape3D_7f73g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=924596079]
+mesh = SubResource("CylinderMesh_v0iea")
+
+[node name="Areas" type="Node3D" parent="." unique_id=200177007]
+
+[node name="Ring0" type="Area3D" parent="Areas" unique_id=214735925 groups=["Targets"]]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas/Ring0" unique_id=1836980085]
+shape = SubResource("CylinderShape3D_ls7vh")
+
+[node name="Ring1" type="Area3D" parent="Areas" unique_id=1454232659 groups=["Targets"]]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas/Ring1" unique_id=679660029]
+shape = SubResource("CylinderShape3D_vq1qf")
+
+[node name="Ring2" type="Area3D" parent="Areas" unique_id=476939623 groups=["Targets"]]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas/Ring2" unique_id=1453635823]
+shape = SubResource("CylinderShape3D_2228f")
+
+[node name="Ring3" type="Area3D" parent="Areas" unique_id=119197755 groups=["Targets"]]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas/Ring3" unique_id=1496164732]
+shape = SubResource("CylinderShape3D_ww0yb")
