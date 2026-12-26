@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ql6hpgque6i5"]
+
+[ext_resource type="PackedScene" uid="uid://ddghmvh63weu0" path="res://assets/Longbow.fbx" id="1_aj83j"]
+
+[node name="Bow" type="Node3D" unique_id=1723908783]
+
+[node name="Longbow" parent="." unique_id=1299585161 instance=ExtResource("1_aj83j")]
+transform = Transform3D(-2.7756732e-08, 0, -0.635, 0, 0.635, 0, 0.635, 0, -2.7756732e-08, 0, 0, 0)

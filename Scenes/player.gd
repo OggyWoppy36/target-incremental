@@ -3,6 +3,7 @@ extends CharacterBody3D
 const SPEED := 5.0
 const MOUSE_SENSITIVITY := 0.0025
 
+signal shoot_arrow(pos,dir)
 @onready var head: Node3D = $Head
 @onready var shoot_ray: RayCast3D = $Head/Camera3D/ShootRay
 
@@ -12,18 +13,25 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		return
+
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		if event.is_action_pressed("interact"):
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			get_viewport().set_input_as_handled()
+		return
+
+	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
 		head.rotate_x(-event.relative.y * MOUSE_SENSITIVITY)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
 
-	if event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-	if event.is_action_pressed("interact") and shoot_ray.is_colliding():
-		var target := shoot_ray.get_collider()
-		if target and target.has_method("press"):
-			target.press()
+	if event.is_action_pressed("shoot"):
+		var pos = $ArrowSpawn.global_position
+		var dir = shoot_ray.global_rotation
+		shoot_arrow.emit(pos,dir)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():

@@ -8,7 +8,7 @@ var hit: bool = false
 var target_points = 0
 
 func _ready() -> void:
-	velocity = global_transform.basis.z * init_speed
+	velocity = -global_transform.basis.z * init_speed
 
 func _physics_process(delta: float) -> void:
 	if hit:
@@ -22,6 +22,8 @@ func _physics_process(delta: float) -> void:
 	global_position += velocity * delta
 
 func _on_body_entered(body: Node3D) -> void:
+	if body.is_in_group("player"):
+		return
 	if not hit:
 		hit = true
 		

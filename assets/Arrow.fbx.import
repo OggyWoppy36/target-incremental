@@ -40,7 +40,15 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Material": {
+"use_external/enabled": false,
+"use_external/fallback_path": "res://Scenes/arrow.tscn::StandardMaterial3D_h5x2m",
+"use_external/path": "res://Scenes/arrow.tscn::StandardMaterial3D_h5x2m"
+}
+}
+}
 fbx/importer=0
 fbx/allow_geometry_helper_nodes=false
 fbx/embedded_image_handling=1
