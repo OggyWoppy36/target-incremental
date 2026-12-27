@@ -3,8 +3,15 @@
 [ext_resource type="Script" uid="uid://b6wjsq061pt45" path="res://Scenes/world.gd" id="1_5a7ea"]
 [ext_resource type="PackedScene" uid="uid://djbgyltue5kn5" path="res://Scenes/player.tscn" id="1_a02cp"]
 [ext_resource type="Shader" uid="uid://77io1dhngf7" path="res://addons/cloudy_sky_3d/scenes/cloud_sky.gdshader" id="2_5a7ea"]
+[ext_resource type="Shader" uid="uid://ci7h2cfa78oys" path="res://shaders/platforms.gdshader" id="2_8j60k"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o06y3"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h5x2m"]
+render_priority = 0
+shader = ExtResource("2_8j60k")
+shader_parameter/cell_size = 1.0
+shader_parameter/line_width = 0.05
+shader_parameter/line_color = Color(0.05, 0.09, 0.4, 1)
+shader_parameter/bg_color = Color(0.6, 0.6, 0.6, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5a7ea"]
 shader = ExtResource("2_5a7ea")
@@ -37,8 +44,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 use_collision = true
 collision_layer = 4
 collision_mask = 3
-size = Vector3(12, 0.2, 12)
-material = SubResource("StandardMaterial3D_o06y3")
+size = Vector3(12, 0.5, 12)
+material = SubResource("ShaderMaterial_h5x2m")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=226383819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 6.25)
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+size = Vector3(12, 6, 0.5)
+material = SubResource("ShaderMaterial_h5x2m")
 
 [node name="Player" parent="." unique_id=1738522188 instance=ExtResource("1_a02cp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -51,11 +66,11 @@ transform = Transform3D(-0.61303395, -0.74645984, 0.25881898, 0, 0.32759556, 0.9
 light_color = Color(1, 0.96, 0.9, 1)
 shadow_enabled = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1825175733]
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=117235353]
 environment = SubResource("Environment_go701")
 
 [node name="Projectiles" type="Node3D" parent="." unique_id=1940020917]
+
+[node name="Targets" type="Node3D" parent="." unique_id=573660095]
 
 [connection signal="shoot_arrow" from="Player" to="." method="_on_player_shoot_arrow"]

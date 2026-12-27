@@ -15,10 +15,9 @@ func reset_player() -> void:
 	$Player/Head/Camera3D.rotation = Vector3.ZERO
 
 
-func _on_player_shoot_arrow(pos: Variant, dir: Variant) -> void:
+func _on_player_shoot_arrow(pos: Variant, target_pos: Variant) -> void:
 	print("arrow")
 	var arrow = arrow_scene.instantiate()
-	arrow.position = pos
-	arrow.rotation = dir
-	#arrow.rotation.y += PI
 	$Projectiles.add_child(arrow)
+	arrow.shoot(pos,target_pos)
+	

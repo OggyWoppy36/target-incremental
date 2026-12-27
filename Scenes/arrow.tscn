@@ -4,11 +4,7 @@
 [ext_resource type="Script" uid="uid://cg8n1qj5606m6" path="res://Scenes/arrow.gd" id="1_h5x2m"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vqecr"]
-size = Vector3(0.05, 0.05, 0.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h5x2m"]
-albedo_color = Color(0.45, 0.256425, 0.049500003, 1)
-roughness = 0.8
+size = Vector3(0.05, 0.05, 0.53808594)
 
 [node name="Arrow" type="Area3D" unique_id=1617182837]
 collision_layer = 2
@@ -16,13 +12,14 @@ collision_mask = 12
 script = ExtResource("1_h5x2m")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=155430159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.019042969)
 shape = SubResource("BoxShape3D_vqecr")
 
 [node name="Arrow" parent="." unique_id=513363868 instance=ExtResource("1_2u0bd")]
 transform = Transform3D(0.53, 0, 0, 0, 6.3201866e-09, 0.53, 0, -0.53, 6.3201866e-09, 1.215, 0, 0.05)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=80584730]
-visible = false
-material = SubResource("StandardMaterial3D_h5x2m")
+[node name="DespawnTimer" type="Timer" parent="." unique_id=1693977803]
+wait_time = 5.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="DespawnTimer" to="." method="_on_despawn_timer_timeout"]
