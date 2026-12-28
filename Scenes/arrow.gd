@@ -11,6 +11,7 @@ var despawn = false
 func shoot(pos,target_pos):
 	global_position = pos
 	look_at(target_pos,Vector3.UP)
+	rotation.z += PI/2
 	velocity = -global_transform.basis.z * init_speed
 
 
@@ -22,6 +23,7 @@ func _physics_process(delta: float) -> void:
 	
 	if (velocity.length_squared() > 0):
 		look_at(global_position + velocity)
+		rotation.z += PI/2
 	
 	global_position += velocity * delta
 

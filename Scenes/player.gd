@@ -19,7 +19,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		if event.is_action_pressed("interact"):
+		if event.is_action_pressed("shoot"):
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			get_viewport().set_input_as_handled()
 		return

@@ -6,15 +6,15 @@
 height = 0.2
 radius = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fnysw"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o06y3"]
 render_priority = 0
 shader = ExtResource("1_vq1qf")
-shader_parameter/base_color = Color(0.12, 0.14, 0.18, 1)
-shader_parameter/ring_color = Color(0, 0.85, 1, 1)
-shader_parameter/edge_color = Color(0.03, 0.015, 0.007, 1)
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/ring_color = Color(1, 0.1, 0.1, 1)
+shader_parameter/edge_color = Color(0.3, 0.015, 0.07, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_v0iea"]
-material = SubResource("ShaderMaterial_fnysw")
+material = SubResource("ShaderMaterial_o06y3")
 top_radius = 1.0
 bottom_radius = 1.0
 height = 0.2

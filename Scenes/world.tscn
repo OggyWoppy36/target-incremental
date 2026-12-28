@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://djbgyltue5kn5" path="res://Scenes/player.tscn" id="1_a02cp"]
 [ext_resource type="Shader" uid="uid://77io1dhngf7" path="res://addons/cloudy_sky_3d/scenes/cloud_sky.gdshader" id="2_5a7ea"]
 [ext_resource type="Shader" uid="uid://ci7h2cfa78oys" path="res://shaders/platforms.gdshader" id="2_8j60k"]
+[ext_resource type="PackedScene" uid="uid://c3a7y0fup13rg" path="res://Scenes/target.tscn" id="5_fo5ed"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h5x2m"]
 render_priority = 0
@@ -71,5 +72,8 @@ environment = SubResource("Environment_go701")
 [node name="Projectiles" type="Node3D" parent="." unique_id=1940020917]
 
 [node name="Targets" type="Node3D" parent="." unique_id=573660095]
+
+[node name="Target" parent="." unique_id=1812926727 instance=ExtResource("5_fo5ed")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.591217, -9.074286)
 
 [connection signal="shoot_arrow" from="Player" to="." method="_on_player_shoot_arrow"]
