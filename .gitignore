@@ -14,3 +14,12 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# builds
+/web-builds/
+/builds/
+*.pck
+*.wasm
+*.side.wasm
+*.audio.worklet.js
+*.worker.js
