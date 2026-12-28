@@ -1,6 +1,6 @@
 shader_type spatial;
 
-uniform float cell_size = 3.0;
+uniform float grid_size = 2.0;
 uniform float line_width = 0.025;
 
 uniform vec3 line_color : source_color = vec3(0.05,0.09,0.4);
@@ -15,19 +15,8 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 grid_pos;
-	
-	if (world_normal.y > 0.5) {
-		grid_pos = world_pos.xz; // Top and bottom faces
-	} else if (world_normal.z > 0.5) {
-		grid_pos = world_pos.xy; // Front and back faces
-	} else {
-		grid_pos = world_pos.zy; // Left and right faces
-	}
-	
-	vec2 cell = fract(grid_pos / cell_size + line_width*0.5);
-	
-	if (cell.x < line_width || cell.y < line_width) {
+	vec2 cell = fract(world_pos.xz / grid_size + line_width*0.5);
+	if (world_normal.y > 0.5 && (cell.x < line_width || cell.y < line_width)) {
 		ALBEDO = line_color;
 	} else {
 		ALBEDO = bg_color;
